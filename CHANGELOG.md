@@ -6,6 +6,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Deprecated
+- The plugin is no longer maintained. HDT stopped supporting third-party plugins on November 30, 2026,
+  starting with version 1.61. Use [HS Reconnector](https://github.com/Nykolyn/hearthstone-reconnect-tool)
+  instead.
+
 ## [1.0.1] - 2026-10-21
 
 ### Fixed

@@ -1,28 +1,54 @@
-# Hearthstone Reconnect Plugin for HDT (Hearthstone Deck Tracker)
+# Hearthstone Reconnect Plugin for HDT (deprecated)
 
-[![Build](https://github.com/Nykolyn/hearthstone-reconnect-hdt-plugin/actions/workflows/build.yml/badge.svg)](https://github.com/Nykolyn/hearthstone-reconnect-hdt-plugin/actions/workflows/build.yml)
-![HDT](https://img.shields.io/badge/HDT-1.57-orange)
-![Platform](https://img.shields.io/badge/platform-Windows-blue)
+![Status](https://img.shields.io/badge/status-deprecated-red)
+![HDT](https://img.shields.io/badge/HDT-1.56%20to%201.60%20only-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-A **Hearthstone Deck Tracker plugin** that adds a **RECONNECT button** and a **Ctrl+F12 hotkey**.
-One click drops Hearthstone's connection to the game server. The client immediately rejoins the
-match in progress, which makes it the quickest way to **skip Battlegrounds combat animations**.
+> [!WARNING]
+> **This plugin no longer works with current versions of Hearthstone Deck Tracker.** HDT
+> [stopped supporting third-party plugins](https://help.hearthsim.net/en/articles/18470784-why-does-hdt-no-longer-support-plugins)
+> on November 30, 2026, starting with version 1.61. This repository is no longer maintained.
+>
+> **Use [HS Reconnector](https://github.com/Nykolyn/hearthstone-reconnect-tool) instead.** It's a
+> standalone app that does the same reconnect and doesn't need HDT.
+>
+> **[⬇ Download HsReconnector.exe](https://github.com/Nykolyn/hearthstone-reconnect-tool/releases/latest/download/HsReconnector.exe)**
 
-Unlike older reconnector plugins, this one:
+[![HS Reconnector main window](https://raw.githubusercontent.com/Nykolyn/hearthstone-reconnect-tool/main/docs/images/hs-reconnector.png)](https://github.com/Nykolyn/hearthstone-reconnect-tool)
 
-- **closes only the game-server connection.** It never touches the Battle.net session, so you
-  don't get the slow re-login and the "reconnect failed" screen;
-- **removes the ~15-second reconnect delay** caused by a reverse-DNS lookup (details in
-  [How it works](docs/how-it-works.md#the-15-second-reconnect-delay-reverse-dns));
-- **loads on current HDT versions.** HDT refuses to load plugins that import `iphlpapi`
-  directly, and this plugin avoids that import.
+## How to switch
 
-<!-- Screenshot: add docs/images/overlay-button.png and uncomment
-![RECONNECT button over Hearthstone Battlegrounds](docs/images/overlay-button.png)
--->
+1. Close HDT and delete the `MyReconnector` folder from `%AppData%\HearthstoneDeckTracker\Plugins`.
+2. [Download HS Reconnector](https://github.com/Nykolyn/hearthstone-reconnect-tool/releases/latest/download/HsReconnector.exe)
+   and run it as administrator. There's nothing to install.
+3. Press **RECONNECT** or **Ctrl+F12** when combat begins, the same as before.
 
-## Features
+You can keep using HDT next to it. The app has the same **Ctrl+F12** hotkey, the same fix for the
+15-second reconnect delay, and a compact button you can leave over the game. The one thing it doesn't
+have is opponent board history, because that relied on HDT's own data.
+
+## What's next
+
+HS Reconnector is the first piece of something bigger. I'm planning a full set of standalone
+Hearthstone tools with its own plugin support and many more features, and none of it will depend on
+HDT. There's no release date yet. To hear about it, open the
+[HS Reconnector repository](https://github.com/Nykolyn/hearthstone-reconnect-tool) and click
+**Watch → Custom → Releases**.
+
+If there's a feature or a plugin you miss,
+[tell me about it](https://github.com/Nykolyn/hearthstone-reconnect-tool/issues/new).
+
+## For HDT 1.60 and older
+
+Everything below describes the last version of the plugin,
+[1.0.1](https://github.com/Nykolyn/hearthstone-reconnect-hdt-plugin/releases/tag/v1.0.1). It stays
+here for reference and gets no more updates.
+
+The plugin adds a **RECONNECT button** and a **Ctrl+F12 hotkey** to HDT. One click drops Hearthstone's
+connection to the game server, and the client rejoins the match in progress, which skips the
+Battlegrounds combat animation.
+
+### Features
 
 | | |
 |---|---|
@@ -34,14 +60,14 @@ Unlike older reconnector plugins, this one:
 | **Crash guard** | One shared 4-second cooldown across the button, the hotkey and the menu. Reconnecting twice in quick succession can crash the game. |
 | **Opponent board history** | Saves known Battlegrounds opponent boards before reconnecting and restores them only for the same match. |
 
-## Requirements
+### Requirements
 
 - Windows 10 or 11
-- [Hearthstone Deck Tracker](https://hsreplay.net/downloads/) 1.56 or newer (built against 1.57.12)
+- [Hearthstone Deck Tracker](https://hsreplay.net/downloads/) 1.56 to 1.60 (built against 1.57.12)
 - HDT started **as administrator**. Windows only lets an elevated process close another
   process's TCP connection.
 
-## Installation
+### Installation
 
 1. Download `MyReconnectorPlugin-vX.Y.Z.zip` from the
    [latest release](https://github.com/Nykolyn/hearthstone-reconnect-hdt-plugin/releases/latest).
@@ -56,7 +82,7 @@ Start a match. The **RECONNECT** button appears over the game, and **Ctrl+F12** 
 > To verify the download, compare its hash with `SHA256SUMS.txt` from the same release:
 > `Get-FileHash .\MyReconnectorPlugin-vX.Y.Z.zip`
 
-## Usage
+### Usage
 
 - **Skip a Battlegrounds fight:** once combat starts, press the button or Ctrl+F12. The game shows
   *Reconnecting…* and comes back at the end of combat.
@@ -68,18 +94,18 @@ Start a match. The **RECONNECT** button appears over the game, and **Ctrl+F12** 
   preserves opponent boards itself. Build selection belongs to the advisor plugin and needs a
   separate update if it resets on reconnect; see [Reconnect history](docs/reconnect-history.md).
 
-## Troubleshooting
+### Troubleshooting
 
 | Symptom | Fix |
 |---|---|
 | Button shows **RUN HDT AS ADMIN** | Restart HDT as administrator (see Installation, step 3). |
-| Plugin missing from the plugin list, or the whole list is empty | HDT's plugin blocklist changed. Look for `Refusing to load plugin` in `hdt_log.txt` and [open an issue](../../issues). |
+| Plugin missing from the plugin list, or the whole list is empty | HDT 1.61 and newer load no plugins at all. |
 | Hotkey shows *(unavailable, in use)* | Another program already registered Ctrl+F12, often the standalone reconnect app. Close it, or use the button. |
 | Reconnect works but takes ~15 s | The hosts-file write was blocked, usually by an antivirus. HDT's log says so. Allow it, or run [`tools/prime-dns.ps1`](tools/prime-dns.ps1) as administrator. |
 | **No game-server connection, are you in a match?** | You pressed it outside a match. Nothing was closed. |
 | Game crashes after several reconnects in one match | A Hearthstone bug. Give it a few seconds between reconnects. |
 
-## How it works
+### How it works
 
 In short, the plugin:
 
@@ -91,7 +117,7 @@ In short, the plugin:
 The full write-up covers HDT's plugin blocklist, why port 1119 must never be closed, and where
 the 15-second delay comes from: **[docs/how-it-works.md](docs/how-it-works.md)**.
 
-## What it changes on your PC
+### What it changes on your PC
 
 The plugin runs with administrator rights, so here is everything it touches:
 
@@ -104,7 +130,7 @@ The plugin runs with administrator rights, so here is everything it touches:
 It sends nothing over the network and has no telemetry. It reads Hearthstone's log files and
 HDT's in-memory match state. See [SECURITY.md](SECURITY.md).
 
-## Building from source
+### Building from source
 
 Requires the [.NET SDK](https://dotnet.microsoft.com/download) (8 or newer) and an installed HDT.
 
@@ -121,22 +147,7 @@ checks the binary, and installs it into HDT's Plugins folder. Options:
 | `-SkipInstall` | Build only. |
 | `-Package` | Also create the release zip and `SHA256SUMS.txt` in `artifacts\`. |
 
-After an HDT update breaks the plugin, rebuilding with this command is usually all it takes.
-
-## Versioning and releases
-
-The project follows [Semantic Versioning](https://semver.org/). The version is defined once, in
-[`Directory.Build.props`](Directory.Build.props). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
-
-To publish a release:
-
-1. Bump `<Version>` in `Directory.Build.props` and move the *Unreleased* notes in `CHANGELOG.md`
-   under the new version.
-2. Commit, then tag: `git tag v1.2.3 && git push origin v1.2.3`.
-3. CI builds against the latest HDT release. It checks that the tag matches `<Version>` and
-   publishes a GitHub Release with the DLL, the zip and the SHA-256 checksums.
-
-## Related
+### Related
 
 - [HS Reconnector](https://github.com/Nykolyn/hearthstone-reconnect-tool): the same reconnect as a
   standalone Windows app, no HDT needed.
